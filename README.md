@@ -16,7 +16,17 @@ irm https://raw.githubusercontent.com/aningako/hyper-boom/main/install.ps1 | iex
 
 it installs Hyper if you don't have it yet, drops the plugin in and turns it on in your `.hyper.js` (your old one gets saved as `.hyper.js.bak`). then close Hyper completely and open it again.
 
-## install (manual / mac / linux)
+## install (linux / mac)
+
+open a terminal and paste:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/aningako/hyper-boom/main/install.sh | bash
+```
+
+same deal: installs Hyper if it's missing (.deb on debian/ubuntu/kali, .rpm on fedora/opensuse, AppImage anywhere else, brew on mac), drops the plugin in and turns it on. config ends up in `~/.hyper.js` (or `$XDG_CONFIG_HOME/hyper/.hyper.js` if you set that).
+
+## install (manual)
 
 1. copy `index.js` and `package.json` into `~/.hyper_plugins/local/hyper-boom/`
    (windows: `%APPDATA%\Hyper\.hyper_plugins\local\hyper-boom\`)
