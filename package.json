@@ -1,0 +1,9 @@
+{
+  "name": "hyper-boom",
+  "version": "1.0.0",
+  "description": "typing explosions for Hyper",
+  "main": "index.js",
+  "keywords": ["hyper", "hyper-plugin", "hyper.app", "power-mode"],
+  "author": "aning",
+  "license": "MIT"
+}
