@@ -11,7 +11,7 @@ typing explosions for [Hyper](https://hyper.is). every key you press throws spar
 open powershell and paste:
 
 ```powershell
-irm https://raw.githubusercontent.com/aningako/hyper-boom/main/install.ps1 | iex
+irm https://github.com/aningako/hyper-boom/releases/latest/download/install.ps1 | iex
 ```
 
 it installs Hyper if you don't have it yet, drops the plugin in and turns it on in your `.hyper.js` (your old one gets saved as `.hyper.js.bak`). then close Hyper completely and open it again.
@@ -21,7 +21,7 @@ it installs Hyper if you don't have it yet, drops the plugin in and turns it on 
 open a terminal and paste:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/aningako/hyper-boom/main/install.sh | bash
+curl -fsSL https://github.com/aningako/hyper-boom/releases/latest/download/install.sh | bash
 ```
 
 same deal: installs Hyper if it's missing (.deb on debian/ubuntu/kali, .rpm on fedora/opensuse, AppImage anywhere else, brew on mac), drops the plugin in and turns it on. config ends up in `~/.hyper.js` (or `$XDG_CONFIG_HOME/hyper/.hyper.js` if you set that).

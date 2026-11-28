@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # hyper-boom installer for linux / mac - made by aning
-#   curl -fsSL https://raw.githubusercontent.com/aningako/hyper-boom/main/install.sh | bash
+#   curl -fsSL https://github.com/aningako/hyper-boom/releases/latest/download/install.sh | bash
 
 set -e
-repo='https://raw.githubusercontent.com/aningako/hyper-boom/main'
+
+# everything lives in main() so bash reads the whole file before running it (safe with curl | bash)
+main() {
+repo='https://github.com/aningako/hyper-boom/releases/latest/download'
 ver='3.4.1'
 rel="https://github.com/vercel/hyper/releases/download/v$ver"
 
@@ -23,7 +26,7 @@ if have_hyper; then
 elif [ "$(uname)" = Darwin ]; then
   if command -v brew >/dev/null; then
     say 'installing Hyper with brew...'
-    brew install --cask hyper
+    brew install --cask hyper </dev/null
   else
     warn 'no brew here, grab Hyper from https://hyper.is then run this again'; exit 1
   fi
@@ -34,12 +37,12 @@ else
     deb=$([ "$arch" = aarch64 ] && echo "hyper_${ver}_arm64.deb" || echo "hyper_${ver}_amd64.deb")
     say "installing Hyper ($deb)..."
     curl -fsSL -o "$tmp/$deb" "$rel/$deb"
-    sudo_ apt-get install -y "$tmp/$deb"
+    sudo_ apt-get install -y "$tmp/$deb" </dev/null
   elif command -v dnf >/dev/null || command -v zypper >/dev/null; then
     rpm=$([ "$arch" = aarch64 ] && echo "hyper-${ver}.aarch64.rpm" || echo "hyper-${ver}.x86_64.rpm")
     say "installing Hyper ($rpm)..."
     curl -fsSL -o "$tmp/$rpm" "$rel/$rpm"
-    if command -v dnf >/dev/null; then sudo_ dnf install -y "$tmp/$rpm"; else sudo_ zypper --non-interactive install --allow-unsigned-rpm "$tmp/$rpm"; fi
+    if command -v dnf >/dev/null; then sudo_ dnf install -y "$tmp/$rpm" </dev/null; else sudo_ zypper --non-interactive install --allow-unsigned-rpm "$tmp/$rpm" </dev/null; fi
   else
     img=$([ "$arch" = aarch64 ] && echo "Hyper-${ver}-arm64.AppImage" || echo "Hyper-${ver}.AppImage")
     say "no apt/dnf, getting the AppImage into ~/Applications..."
@@ -104,3 +107,6 @@ fi
 say 'done. open Hyper and start typing (no sparks? close it fully and open it once more)'
 say 'type  wow    -> rainbow / green'
 say 'type  shake  -> screen shake on / off'
+}
+
+main "$@"

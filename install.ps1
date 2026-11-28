@@ -1,8 +1,8 @@
 # hyper-boom installer - made by aning
-#   irm https://raw.githubusercontent.com/aningako/hyper-boom/main/install.ps1 | iex
+#   irm https://github.com/aningako/hyper-boom/releases/latest/download/install.ps1 | iex
 
 $ErrorActionPreference = 'Stop'
-$repo = 'https://raw.githubusercontent.com/aningako/hyper-boom/main'
+$repo = 'https://github.com/aningako/hyper-boom/releases/latest/download'
 
 function say($msg, $color = 'Green') { Write-Host "[hyper-boom] $msg" -ForegroundColor $color }
 
