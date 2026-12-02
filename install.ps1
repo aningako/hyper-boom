@@ -71,3 +71,4 @@ module.exports = {
 say 'done. close Hyper completely, open it again and start typing'
 say 'type  wow    -> rainbow / green'
 say 'type  shake  -> screen shake on / off'
+say 'type  boom   -> sparks off / on'

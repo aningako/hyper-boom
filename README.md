@@ -4,6 +4,7 @@ typing explosions for [Hyper](https://hyper.is). every key you press throws spar
 
 - rainbow sparks by default, type `wow` to switch to green (and back)
 - type `shake` to turn screen shake on/off (it's off by default)
+- type `boom` to turn the sparks off when you need some peace (type it again to bring them back)
 - no dependencies, works with bash / zsh / fish / powershell / cmd
 
 ## install (windows)

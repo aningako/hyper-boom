@@ -2,6 +2,7 @@
 // sparks fly out of the cursor every time you type
 // `wow`   -> rainbow / green
 // `shake` -> screen shake on / off (off by default)
+// `boom`  -> sparks off / on
 
 const GREEN = ['#00FF5F', '#00FF5F', '#8AE234', '#5FFF87', '#34E2E2', '#FCE94F'];
 const RAINBOW = ['#FF5F5F', '#FCE94F', '#00FF5F', '#34E2E2', '#729FCF', '#FF5FD7', '#FFAF00'];
@@ -13,7 +14,7 @@ const howMany = () => 14 + Math.floor(Math.random() * 10);
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
-// wow/shake aren't real commands so the shell complains -> catch that and toggle instead
+// wow/shake/boom aren't real commands so the shell complains -> catch that and toggle instead
 const typed = (word, out) => new RegExp(
   `${word}: command not found|command not found: ${word}|Unknown command '${word}'|` +
   `The term '${word}' is not recognized|'${word}' is not recognized as an internal or external command`
@@ -23,6 +24,7 @@ exports.middleware = (store) => (next) => (action) => {
   if (action.type === 'SESSION_ADD_DATA') {
     if (typed('wow', action.data)) return store.dispatch({ type: 'BOOM_WOW' });
     if (typed('shake', action.data)) return store.dispatch({ type: 'BOOM_SHAKE' });
+    if (typed('boom', action.data)) return store.dispatch({ type: 'BOOM_TOGGLE' });
   }
   return next(action);
 };
@@ -30,14 +32,15 @@ exports.middleware = (store) => (next) => (action) => {
 exports.reduceUI = (state, action) => {
   if (action.type === 'BOOM_WOW') return state.set('boomCalm', !state.boomCalm);
   if (action.type === 'BOOM_SHAKE') return state.set('boomShake', !state.boomShake);
+  if (action.type === 'BOOM_TOGGLE') return state.set('boomOff', !state.boomOff);
   return state;
 };
 
 exports.mapTermsState = (state, map) =>
-  Object.assign(map, { boomWow: !state.ui.boomCalm, boomShake: !!state.ui.boomShake });
+  Object.assign(map, { boomWow: !state.ui.boomCalm, boomShake: !!state.ui.boomShake, boomOff: !!state.ui.boomOff });
 
 const pass = (uid, parent, props) =>
-  Object.assign(props, { boomWow: parent.boomWow, boomShake: parent.boomShake });
+  Object.assign(props, { boomWow: parent.boomWow, boomShake: parent.boomShake, boomOff: parent.boomOff });
 exports.getTermGroupProps = pass;
 exports.getTermProps = pass;
 
@@ -86,6 +89,7 @@ exports.decorateTerm = (Term, { React, notify }) => class extends React.Componen
     if (this.props.onCursorMove) this.props.onCursorMove(cur);
     if (!this.div) return;
     if (this.props.isTermActive === false) return;
+    if (this.props.boomOff) return;
 
     const now = performance.now();
     if (now - this.lastSpawn < 20) return;
@@ -152,6 +156,7 @@ exports.decorateTerm = (Term, { React, notify }) => class extends React.Componen
   componentDidUpdate(prev) {
     if (prev.boomWow !== this.props.boomWow) notify(this.props.boomWow ? 'wow: rainbow' : 'wow: green');
     if (prev.boomShake !== this.props.boomShake) notify(this.props.boomShake ? 'shake: on' : 'shake: off');
+    if (prev.boomOff !== this.props.boomOff) notify(this.props.boomOff ? 'boom: off' : 'boom: on');
   }
 
   componentWillUnmount() {

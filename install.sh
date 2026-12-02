@@ -107,6 +107,7 @@ fi
 say 'done. open Hyper and start typing (no sparks? close it fully and open it once more)'
 say 'type  wow    -> rainbow / green'
 say 'type  shake  -> screen shake on / off'
+say 'type  boom   -> sparks off / on'
 }
 
 main "$@"
